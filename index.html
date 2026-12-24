@@ -111,6 +111,81 @@
             flex-direction: column;
             gap: 0.5rem;
         }
+
+        /* Glossy Sliding Sidebar Menu Highlight */
+        .sidebar-item {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                        background 0.24s ease,
+                        box-shadow 0.24s ease,
+                        border-color 0.24s ease,
+                        color 0.2s ease;
+            border: 1px solid transparent;
+        }
+        .sidebar-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 48%, rgba(232, 142, 66, 0.18) 100%);
+            transform: translateX(-105%);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+        .sidebar-item:hover {
+            transform: translateX(6px);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.24);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+        }
+        .sidebar-item:hover::before {
+            transform: translateX(0);
+        }
+        #sidebar.collapsed .sidebar-item:hover {
+            transform: translateX(2px) scale(1.03);
+        }
+
+        /* Slide-Moving Bento Card Hover Animations */
+        .v45-card,
+        .v45-plum,
+        .v45-sky,
+        .v45-amber {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.25s ease;
+        }
+        .v45-card::after,
+        .v45-plum::after,
+        .v45-sky::after,
+        .v45-amber::after {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: -75%;
+            width: 55%;
+            height: 140%;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%);
+            transform: skewX(-22deg);
+            transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+        .v45-card:hover,
+        .v45-plum:hover,
+        .v45-sky:hover,
+        .v45-amber:hover {
+            transform: translate3d(8px, -3px, 0);
+            border-color: rgba(255, 255, 255, 0.36);
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+        }
+        .v45-card:hover::after,
+        .v45-plum:hover::after,
+        .v45-sky:hover::after,
+        .v45-amber:hover::after {
+            left: 130%;
+        }
     </style>
 </head>
 <body class="font-sans antialiased min-h-screen overflow-x-hidden selection:bg-[#e88e42] selection:text-stone-950 p-3 sm:p-5 lg:p-6">
@@ -163,23 +238,23 @@
 
                 <!-- Navigation -->
                 <nav class="space-y-1 pt-2">
-                    <a href="#overview" title="Overview" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium bg-white/12 text-white transition-colors">
+                    <a href="#overview" title="Overview" class="sidebar-item is-active flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium bg-white/12 text-white">
                         <i data-lucide="layout-grid" class="w-4 h-4 shrink-0 text-[#e88e42]"></i>
                         <span class="sidebar-label whitespace-nowrap">Overview</span>
                     </a>
-                    <a href="#experience" title="Experience" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:text-white hover:bg-white/8 transition-colors">
+                    <a href="#experience" title="Experience" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-stone-300">
                         <i data-lucide="briefcase" class="w-4 h-4 shrink-0"></i>
                         <span class="sidebar-label whitespace-nowrap">Experience</span>
                     </a>
-                    <a href="#labs" title="Projects & Labs" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:text-white hover:bg-white/8 transition-colors">
+                    <a href="#labs" title="Projects & Labs" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-stone-300">
                         <i data-lucide="folder-git-2" class="w-4 h-4 shrink-0"></i>
                         <span class="sidebar-label whitespace-nowrap">Projects & Labs</span>
                     </a>
-                    <a href="#education" title="Education" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:text-white hover:bg-white/8 transition-colors">
+                    <a href="#education" title="Education" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-stone-300">
                         <i data-lucide="graduation-cap" class="w-4 h-4 shrink-0"></i>
                         <span class="sidebar-label whitespace-nowrap">Education</span>
                     </a>
-                    <a href="#skills" title="Skills & Certs" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:text-white hover:bg-white/8 transition-colors">
+                    <a href="#skills" title="Skills & Certs" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-stone-300">
                         <i data-lucide="award" class="w-4 h-4 shrink-0"></i>
                         <span class="sidebar-label whitespace-nowrap">Skills & Certs</span>
                     </a>
@@ -525,20 +600,44 @@
         if (closeMobileBtn) closeMobileBtn.addEventListener('click', closeMobileSidebar);
         if (backdrop) backdrop.addEventListener('click', closeMobileSidebar);
         if (sidebar) {
-            sidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-                if (window.innerWidth < 768) closeMobileSidebar();
-            }));
-        }
+            const navLinks = Array.from(sidebar.querySelectorAll('nav a.sidebar-item'));
+            const setActiveNav = (targetHref) => {
+                navLinks.forEach((link) => {
+                    const active = link.getAttribute('href') === targetHref;
+                    link.classList.toggle('bg-white/12', active);
+                    link.classList.toggle('text-white', active);
+                    link.classList.toggle('text-stone-300', !active);
+                    link.style.boxShadow = active
+                        ? '0 6px 18px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.3)'
+                        : '';
+                    link.style.borderColor = active ? 'rgba(255, 255, 255, 0.22)' : 'transparent';
+                });
+            };
 
-        function setAccent(mode) {
-            const hero = document.querySelector('.v45-plum');
-            if (!hero) return;
-            if (mode === 'plum') {
-                hero.style.background = 'linear-gradient(145deg, #8b2868 0%, #461233 100%)';
-            } else if (mode === 'sky') {
-                hero.style.background = 'linear-gradient(145deg, #2563eb 0%, #1e3a8a 100%)';
-            } else {
-                hero.style.background = 'linear-gradient(145deg, #7c265f 0%, #4b183a 100%)';
+            navLinks.forEach((a) => {
+                a.addEventListener('click', () => {
+                    setActiveNav(a.getAttribute('href'));
+                    if (window.innerWidth < 768) closeMobileSidebar();
+                });
+            });
+
+            // Sync glossy active sidebar box with scroll position
+            const sections = navLinks
+                .map((link) => document.querySelector(link.getAttribute('href')))
+                .filter(Boolean);
+            if ('IntersectionObserver' in window && sections.length) {
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        const visible = entries
+                            .filter((entry) => entry.isIntersecting)
+                            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+                        if (visible && visible.target && visible.target.id) {
+                            setActiveNav('#' + visible.target.id);
+                        }
+                    },
+                    { rootMargin: '-15% 0px -65% 0px', threshold: [0.1, 0.35, 0.6] }
+                );
+                sections.forEach((sec) => observer.observe(sec));
             }
         }
 
