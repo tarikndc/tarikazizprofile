@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarik Aziz | IT Operations Leader & Cybersecurity Specialist</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Admin Dashboard V45 Inspired Smoked-Glass Aesthetic */
+        :root {
+            --shell-bg: rgba(28, 25, 24, 0.78);
+            --card-bg: rgba(38, 35, 34, 0.72);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --plum: #6d2154;
+            --plum-light: #9d3478;
+            --sky: #8fb8e6;
+            --amber: #e28336;
+            --amber-dark: #c96820;
+            --sage: #3d3a38;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 18% 20%, rgba(168, 130, 95, 0.32), transparent 48%),
+                radial-gradient(circle at 82% 15%, rgba(125, 108, 92, 0.28), transparent 45%),
+                radial-gradient(circle at 75% 85%, rgba(157, 52, 120, 0.16), transparent 45%),
+                linear-gradient(135deg, #4b433d 0%, #2f2a27 50%, #221e1c 100%);
+            background-attachment: fixed;
+            color: #f5f3f0;
+        }
+
+        .glass-shell {
+            background: var(--shell-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+        }
+
+        .v45-card {
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(38, 35, 34, 0.58) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .v45-card:hover {
+            border-color: rgba(255, 255, 255, 0.24);
+        }
+
+        .v45-plum {
+            background: linear-gradient(145deg, rgba(168, 52, 128, 0.88) 0%, rgba(92, 24, 68, 0.82) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+        }
+        .v45-sky {
+            background: linear-gradient(145deg, rgba(176, 212, 248, 0.9) 0%, rgba(118, 168, 224, 0.84) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.42);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+            color: #0f172a;
+        }
+        .v45-amber {
+            background: linear-gradient(145deg, rgba(246, 158, 82, 0.92) 0%, rgba(208, 108, 34, 0.86) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.36);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            color: #1c1917;
+        }
+
+        /* Collapsible Left Sidebar */
+        #sidebar {
+            width: 14.5rem;
+            transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #sidebar.collapsed {
+            width: 4.5rem;
+        }
+        #sidebar.collapsed .sidebar-label {
+            display: none;
+        }
+        #sidebar.collapsed .sidebar-item {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+        }
+        #sidebar.collapsed .palette-group {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen overflow-x-hidden selection:bg-[#e88e42] selection:text-stone-950 p-3 sm:p-5 lg:p-6">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0 bg-stone-900 border border-white/15 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-message" class="text-sm font-medium">Copied to clipboard!</span>
+    </div>
+
+    <!-- Mobile Top Bar -->
+    <div class="md:hidden mb-3">
+        <div class="glass-shell rounded-2xl px-4 h-14 flex items-center justify-between">
+            <a href="#top" class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#e88e42] to-[#7c265f] text-white flex items-center justify-center font-bold text-xs">
+                    TA
+                </div>
+                <span class="font-semibold text-white text-sm">Tarik Aziz</span>
+            </a>
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="p-2 rounded-xl text-stone-300 hover:bg-white/10">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden md:hidden"></div>
+
+    <!-- Main Dashboard Window Shell -->
+    <div class="glass-shell max-w-[1380px] mx-auto rounded-[28px] p-3 sm:p-4 flex gap-4 min-h-[calc(100vh-3rem)]">
+
+        <!-- Collapsible Left Sidebar -->
+        <aside id="sidebar" class="fixed md:static inset-y-4 left-4 z-50 rounded-2xl bg-black/30 md:bg-black/20 border border-white/10 p-3 flex flex-col justify-between -translate-x-[120%] md:translate-x-0 shrink-0 backdrop-blur-xl md:backdrop-blur-none">
+            <div class="space-y-4">
+                <!-- Brand & Collapse Toggle -->
+                <div class="flex items-center justify-between px-1.5 pt-1">
+                    <a href="#top" class="flex items-center gap-2.5 overflow-hidden">
+                        <div class="w-8 h-8 shrink-0 rounded-xl bg-gradient-to-br from-[#e88e42] to-[#7c265f] text-white flex items-center justify-center font-bold text-xs shadow-lg">
+                            TA
+                        </div>
+                        <span class="sidebar-label font-semibold text-white tracking-tight whitespace-nowrap text-sm">Tarik Aziz</span>
+                    </a>
+                    <button id="sidebar-toggle-btn" title="Collapse / Expand Sidebar" aria-label="Collapse or expand sidebar" class="hidden md:flex w-7 h-7 shrink-0 items-center justify-center rounded-lg text-stone-400 hover:text-white hover:bg-white/10 transition-colors">
+                        <i id="sidebar-toggle-icon" data-lucide="panel-left-close" class="w-4 h-4"></i>
+                    </button>
+                    <button id="sidebar-close-mobile" aria-label="Close menu" class="md:hidden flex w-7 h-7 shrink-0 items-center justify-center rounded-lg text-stone-400 hover:bg-white/10">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="space-y-1 pt-2">
+                    <a href="#overview" title="Overview" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium bg-white/12 text-white transition-colors">
+                        <i data-lucide="layout-grid" class="w-4 h-4 shrink-0 text-[#e88e42]"></i>
+                        <span class="sidebar-label whitespace-nowrap">Overview</span>
+                    </a>
+                    <a href="#experience" title="Experience" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:text-white hover:bg-white/8 transition-colors">
+                        <i data-lucide="briefcase" class="w-4 h-4 shrink-0"></i>
+                        <span class="sidebar-label whitespace-nowrap">Experience</span>
+                    </a>
+                    <a href="#labs" title="Projects & Labs" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:text-white hover:bg-white/8 transition-colors">
+                        <i data-lucide="folder-git-2" class="w-4 h-4 shrink-0"></i>
+                        <span class="sidebar-label whitespace-nowrap">Projects & Labs</span>
+                    </a>
+                    <a href="#education" title="Education" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:text-white hover:bg-white/8 transition-colors">
+                        <i data-lucide="graduation-cap" class="w-4 h-4 shrink-0"></i>
+                        <span class="sidebar-label whitespace-nowrap">Education</span>
+                    </a>
+                    <a href="#skills" title="Skills & Certs" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:text-white hover:bg-white/8 transition-colors">
+                        <i data-lucide="award" class="w-4 h-4 shrink-0"></i>
+                        <span class="sidebar-label whitespace-nowrap">Skills & Certs</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="space-y-3 pt-4 border-t border-white/10">
+                <div class="flex items-center justify-between px-2">
+                    <span class="sidebar-label text-[11px] font-medium uppercase tracking-wider text-stone-400">Accent</span>
+                    <div class="palette-group flex items-center gap-2 mx-auto md:mx-0">
+                        <button onclick="setAccent('v45')" title="V45 Smoked Glass" class="w-3.5 h-3.5 rounded-full bg-[#e88e42] ring-2 ring-white/60"></button>
+                        <button onclick="setAccent('plum')" title="Plum Accent" class="w-3.5 h-3.5 rounded-full bg-[#9d3478] hover:ring-2 hover:ring-white/40"></button>
+                        <button onclick="setAccent('sky')" title="Sky Accent" class="w-3.5 h-3.5 rounded-full bg-[#8fb8e6] hover:ring-2 hover:ring-white/40"></button>
+                    </div>
+                </div>
+                <a href="#contact" title="Contact" class="sidebar-item flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-white text-stone-950 text-xs font-semibold hover:bg-[#e88e42] transition-colors">
+                    <i data-lucide="mail" class="w-4 h-4 shrink-0"></i>
+                    <span class="sidebar-label whitespace-nowrap">Contact</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Right Main Content Area -->
+        <main id="main-content" class="flex-1 min-w-0 space-y-5 p-1 sm:p-2">
+            <div id="top"></div>
+
+            <!-- Top Header Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Tarik Aziz</h1>
+                    <p class="text-xs sm:text-sm text-stone-300">IT Operations Leader &bull; Cybersecurity Specialist &bull; Dhaka, Bangladesh</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="copyToClipboard('tarikndc@gmail.com', 'Email copied!')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-medium text-white transition-colors">
+                        <i data-lucide="mail" class="w-3.5 h-3.5 text-[#e88e42]"></i>
+                        tarikndc@gmail.com
+                    </button>
+                    <button onclick="copyToClipboard('+880 1732 097428', 'Phone copied!')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-medium text-white transition-colors">
+                        <i data-lucide="phone" class="w-3.5 h-3.5 text-[#8fb8e6]"></i>
+                        +880 1732 097428
+                    </button>
+                </div>
+            </div>
+
+            <!-- ROW 1: V45 COLOR-BLOCKED OVERVIEW BENTO -->
+            <section id="overview" class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+                <!-- Plum Hero Card (Sales Card Style) -->
+                <div class="md:col-span-5 v45-plum rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div class="text-[11px] font-medium text-pink-100/90 mb-0.5">Overview</div>
+                        <div id="total-exp-value" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">9+ Yrs</div>
+                        <p id="total-exp-label" class="text-[11px] text-pink-100/80 mt-0.5">Total Experience (Y & M)</p>
+                        <p class="text-xs text-pink-50/90 leading-relaxed mt-3">
+                            Directing infrastructure, vendor strategy, and policy in the NGO sector for <strong>170+ staff</strong>. Authored iDE Bangladesh's official IT Policy and pursuing an M.Sc. in Cyber Security.
+                        </p>
+                    </div>
+                    <!-- Subtle decorative curve inspired by V45 Sales chart -->
+                    <svg class="absolute bottom-0 right-0 w-full h-16 opacity-25 pointer-events-none" viewBox="0 0 400 100" preserveAspectRatio="none">
+                        <path d="M0,80 C80,70 140,95 220,50 C290,10 340,45 400,20 L400,100 L0,100 Z" fill="rgba(255,255,255,0.35)"></path>
+                    </svg>
+                </div>
+
+                <!-- Sky Blue Card (Pipeline Card Style) -->
+                <div class="md:col-span-4 v45-sky rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-0.5">
+                            <span class="text-[11px] font-semibold text-slate-800">Security Impact</span>
+                            <i data-lucide="shield-check" class="w-4 h-4 text-slate-900"></i>
+                        </div>
+                        <div class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">1,200+</div>
+                        <p class="text-[11px] font-medium text-slate-800 mt-0.5">Users secured via MFA rollout</p>
+                    </div>
+                    <div class="space-y-1.5 mt-3">
+                        <div class="flex justify-between text-[11px] font-semibold text-slate-900">
+                            <span>Staff Supported</span><span>170+</span>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-slate-900/15 overflow-hidden">
+                            <div class="h-full w-4/5 rounded-full bg-slate-900"></div>
+                        </div>
+                        <div class="flex justify-between text-[11px] font-semibold text-slate-900 pt-0.5">
+                            <span>Field Laptops Upgraded</span><span>43</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Warm Amber Card (Source / Focus Card Style) -->
+                <div class="md:col-span-3 v45-amber rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-[11px] font-semibold text-stone-900/80">Current Role</span>
+                            <i data-lucide="activity" class="w-4 h-4 text-stone-900"></i>
+                        </div>
+                        <h2 class="text-lg font-extrabold text-stone-950 leading-tight">Officer - IT</h2>
+                        <p class="text-[11px] font-semibold text-stone-900/80 mt-0.5">iDE Bangladesh &bull; Dhaka</p>
+                    </div>
+                    <div class="pt-3 mt-3 border-t border-stone-900/15 flex items-center justify-between text-[11px] font-bold text-stone-950">
+                        <span>Jun 2022 - Present</span>
+                        <a href="#experience" class="underline underline-offset-2">Details</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ROW 2: WORK EXPERIENCE -->
+            <section id="experience" class="space-y-4 pt-2">
+                <div class="flex items-center justify-between px-1">
+                    <div>
+                        <h2 class="text-xs font-semibold uppercase tracking-widest text-[#e88e42]">Career Journey</h2>
+                        <h3 class="text-xl font-bold text-white">Work Experience</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <!-- Role 1 -->
+                    <div class="v45-card rounded-3xl p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+                            <div>
+                                <h4 class="text-lg font-bold text-white">Officer - IT</h4>
+                                <p class="text-xs font-semibold text-[#8fb8e6]">iDE Bangladesh &bull; Dhaka</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-[#e88e42]/20 text-[#f3b178] text-[11px] font-semibold w-fit">June 2022 - Present</span>
+                        </div>
+                        <ul class="space-y-2 text-xs sm:text-sm text-stone-300 list-disc pl-4 leading-relaxed">
+                            <li>Own IT operations end-to-end: infrastructure, network, and Google Workspace administration for 170+ staff.</li>
+                            <li>Diagnose and repair hardware faults, run preventative maintenance, and QA/stress test incoming inventory.</li>
+                            <li>Lead technical procurement, vendor bid evaluations, SLA negotiations, and donor compliance.</li>
+                            <li>Own the central asset register from acquisition through auction and lead lost/stolen asset investigations.</li>
+                            <li>Authored iDE Bangladesh's official IT Policy and partner with Finance on annual IT budgets.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Role 2 -->
+                    <div class="v45-card rounded-3xl p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+                            <div>
+                                <h4 class="text-lg font-bold text-white">Officer - ICT</h4>
+                                <p class="text-xs font-semibold text-[#8fb8e6]">Save the Children &bull; Cox's Bazar</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-white/10 text-stone-300 text-[11px] font-semibold w-fit">Aug 2018 - June 2022</span>
+                        </div>
+                        <ul class="space-y-2 text-xs sm:text-sm text-stone-300 list-disc pl-4 leading-relaxed">
+                            <li>Directed the network backbone sustaining Rohingya refugee response operations.</li>
+                            <li>Owned deployment of a Hospital Information System (HIS) across refugee clinics.</li>
+                            <li>Independently led a 1,200+ user Multi-Factor Authentication (MFA) rollout and staff training.</li>
+                            <li>Directed end-to-end IT procurement and logistics for the emergency response office.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Earlier Roles Strip -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="v45-card rounded-2xl p-5 flex items-center justify-between gap-3">
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Assistant Officer - ICT</h4>
+                            <p class="text-xs text-stone-400">Save the Children &bull; Dhaka</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-white/10 text-stone-300 text-[11px] font-medium shrink-0">Oct 2017 - July 2018</span>
+                    </div>
+                    <div class="v45-card rounded-2xl p-5 flex items-center justify-between gap-3">
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Intern - ICT</h4>
+                            <p class="text-xs text-stone-400">Save the Children &bull; Dhaka</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-white/10 text-stone-300 text-[11px] font-medium shrink-0">Apr 2016 - Apr 2017</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ROW 3: TECHNICAL PROJECTS & LABS -->
+            <section id="labs" class="space-y-4 pt-2">
+                <div class="px-1">
+                    <h2 class="text-xs font-semibold uppercase tracking-widest text-[#8fb8e6]">Hands-On Architecture</h2>
+                    <h3 class="text-xl font-bold text-white">Technical Projects & Labs</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Lab 1 -->
+                    <div class="v45-card rounded-3xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                                    <i data-lucide="server" class="w-5 h-5 text-[#8fb8e6]"></i>
+                                </div>
+                                <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/10 text-stone-300">GitHub Repo</span>
+                            </div>
+                            <h4 class="text-base font-bold text-white mb-2">Virtual Enterprise Windows Server 2025 Lab</h4>
+                            <p class="text-xs text-stone-300 leading-relaxed mb-4">
+                                Deployed AD DS, DNS, and DHCP with Tier 0-2 administration, native Windows LAPS, RBAC delegation, GPO hardening, and Bare Metal disaster recovery.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
+                            <span class="px-2 py-0.5 rounded-md bg-white/10 text-[11px] text-[#8fb8e6]">Server 2025</span>
+                            <span class="px-2 py-0.5 rounded-md bg-white/10 text-[11px] text-[#8fb8e6]">AD DS & LAPS</span>
+                        </div>
+                    </div>
+
+                    <!-- Lab 2 -->
+                    <div class="v45-card rounded-3xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                                    <i data-lucide="router" class="w-5 h-5 text-emerald-400"></i>
+                                </div>
+                                <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/10 text-stone-300">GitHub Repo</span>
+                            </div>
+                            <h4 class="text-base font-bold text-white mb-2">MikroTik MTCNA Enterprise Routing Lab</h4>
+                            <p class="text-xs text-stone-300 leading-relaxed mb-4">
+                                Designed and simulated an enterprise network with MikroTik RouterOS, VLAN segmentation, DHCP, DNS, NAT, bandwidth queues, and firewall hardening.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
+                            <span class="px-2 py-0.5 rounded-md bg-white/10 text-[11px] text-emerald-300">RouterOS</span>
+                            <span class="px-2 py-0.5 rounded-md bg-white/10 text-[11px] text-emerald-300">VLAN & NAT</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: M.Sc. Final Project -->
+                    <div class="v45-card rounded-3xl p-6 flex flex-col justify-between border-[#e88e42]/30">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-10 h-10 rounded-xl bg-[#e88e42]/20 flex items-center justify-center">
+                                    <i data-lucide="shield-alert" class="w-5 h-5 text-[#e88e42]"></i>
+                                </div>
+                                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#e88e42]/20 text-[#f3b178]">M.Sc. Final Project</span>
+                            </div>
+                            <h4 class="text-base font-bold text-white mb-2">The "Human Firewall" Framework</h4>
+                            <p class="text-xs text-stone-300 leading-relaxed mb-4">
+                                Designed a zero-cost, behavior-based security model for NGOs. Assessed 720 staff members to mitigate Shadow IT risks aligned with the Cyber Security Ordinance 2025.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
+                            <span class="px-2 py-0.5 rounded-md bg-white/10 text-[11px] text-[#f3b178]">Shadow IT</span>
+                            <span class="px-2 py-0.5 rounded-md bg-white/10 text-[11px] text-[#f3b178]">720 Staff Audit</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ROW 4: SEPARATE EDUCATION & SKILLS -->
+            <section id="education" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                <div class="md:col-span-2 px-1">
+                    <h2 class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Academic Background</h2>
+                    <h3 class="text-xl font-bold text-white">Education</h3>
+                </div>
+
+                <div class="v45-card rounded-3xl p-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Graduate Degree</span>
+                        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold">2024 - 2026</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">M.Sc. in Cyber Security</h4>
+                    <p class="text-xs text-stone-300 mt-1 flex items-center gap-1.5">
+                        <i data-lucide="building-2" class="w-3.5 h-3.5 text-emerald-400"></i> Daffodil International University
+                    </p>
+                </div>
+
+                <div class="v45-card rounded-3xl p-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold text-stone-400 uppercase tracking-wider">Undergraduate Degree</span>
+                        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-stone-300 font-semibold">2011 - 2016</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">B.Sc. in Computer Science and Engineering</h4>
+                    <p class="text-xs text-stone-300 mt-1 flex items-center gap-1.5">
+                        <i data-lucide="building-2" class="w-3.5 h-3.5 text-stone-400"></i> Ahsanullah University of Science and Technology
+                    </p>
+                </div>
+            </section>
+
+            <section id="skills" class="v45-card rounded-3xl p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-xs font-semibold uppercase tracking-widest text-[#e88e42]">Capabilities</h2>
+                        <h3 class="text-xl font-bold text-white">Skills & Certifications</h3>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-white">IT Operations & Procurement</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-white">Asset Management</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-white">Network Administration</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-white">Google Workspace Admin</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-white">Cyber Security</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-[#8fb8e6]">Windows Server</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-[#8fb8e6]">Kali Linux</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-[#8fb8e6]">Wireshark</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-medium text-[#8fb8e6]">Nmap</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-white/10 text-xs font-semibold text-stone-200">
+                    <div class="flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-[#e88e42]"></i> MikroTik MTCNA</div>
+                    <div class="flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-[#e88e42]"></i> Google Cybersecurity Pro</div>
+                    <div class="flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-[#e88e42]"></i> Google IT Support Pro</div>
+                    <div class="flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-[#e88e42]"></i> Cisco CCNA</div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer id="contact" class="v45-card rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-base font-bold text-white">Get in touch</h2>
+                    <p class="text-xs text-stone-400 mt-0.5">Dhaka 1207, Bangladesh &bull; tarikndc@gmail.com &bull; +880 1732 097428</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <a href="mailto:tarikndc@gmail.com" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-stone-950 text-xs font-semibold hover:bg-[#e88e42] transition-colors">
+                        <i data-lucide="mail" class="w-3.5 h-3.5"></i> Email Tarik
+                    </a>
+                    <a href="https://tarikndc.github.io/Tarik-Aziz-Portfolio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold border border-white/10 transition-colors">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#8fb8e6]"></i> GitHub Portfolio
+                    </a>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+
+        const sidebar = document.getElementById('sidebar');
+        const toggleBtn = document.getElementById('sidebar-toggle-btn');
+        const toggleIcon = document.getElementById('sidebar-toggle-icon');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const closeMobileBtn = document.getElementById('sidebar-close-mobile');
+        const backdrop = document.getElementById('sidebar-backdrop');
+
+        if (toggleBtn && sidebar) {
+            toggleBtn.addEventListener('click', () => {
+                const isCollapsed = sidebar.classList.toggle('collapsed');
+                if (toggleIcon) {
+                    toggleIcon.setAttribute('data-lucide', isCollapsed ? 'panel-left-open' : 'panel-left-close');
+                }
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            });
+        }
+
+        function openMobileSidebar() {
+            if (sidebar) sidebar.classList.remove('-translate-x-[120%]');
+            if (backdrop) backdrop.classList.remove('hidden');
+        }
+        function closeMobileSidebar() {
+            if (sidebar) sidebar.classList.add('-translate-x-[120%]');
+            if (backdrop) backdrop.classList.add('hidden');
+        }
+
+        if (mobileBtn) mobileBtn.addEventListener('click', openMobileSidebar);
+        if (closeMobileBtn) closeMobileBtn.addEventListener('click', closeMobileSidebar);
+        if (backdrop) backdrop.addEventListener('click', closeMobileSidebar);
+        if (sidebar) {
+            sidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+                if (window.innerWidth < 768) closeMobileSidebar();
+            }));
+        }
+
+        function setAccent(mode) {
+            const hero = document.querySelector('.v45-plum');
+            if (!hero) return;
+            if (mode === 'plum') {
+                hero.style.background = 'linear-gradient(145deg, #8b2868 0%, #461233 100%)';
+            } else if (mode === 'sky') {
+                hero.style.background = 'linear-gradient(145deg, #2563eb 0%, #1e3a8a 100%)';
+            } else {
+                hero.style.background = 'linear-gradient(145deg, #7c265f 0%, #4b183a 100%)';
+            }
+        }
+
+        // Dynamic Experience Calculator (merges overlapping roles & excludes gaps silently)
+        (function calculateExperience() {
+            const roles = [
+                { start: [2022, 6], end: null },
+                { start: [2018, 8], end: [2022, 6] },
+                { start: [2017, 10], end: [2018, 7] },
+                { start: [2016, 4], end: [2017, 4] }
+            ];
+            const now = new Date();
+            const toMonthIndex = ([y, m]) => y * 12 + (m - 1);
+            const currentMonthIndex = now.getFullYear() * 12 + now.getMonth();
+
+            const intervals = roles.map(r => {
+                const startIdx = toMonthIndex(r.start);
+                const endIdx = r.end ? toMonthIndex(r.end) : currentMonthIndex;
+                return { start: startIdx, end: Math.max(startIdx, endIdx) };
+            }).sort((a, b) => a.start - b.start);
+
+            const merged = [];
+            for (const interval of intervals) {
+                if (!merged.length) {
+                    merged.push({ ...interval });
+                    continue;
+                }
+                const last = merged[merged.length - 1];
+                if (interval.start <= last.end + 1) {
+                    last.end = Math.max(last.end, interval.end);
+                } else {
+                    merged.push({ ...interval });
+                }
+            }
+
+            const totalMonths = merged.reduce((sum, seg) => sum + (seg.end - seg.start + 1), 0);
+            const years = Math.floor(totalMonths / 12);
+            const months = totalMonths % 12;
+
+            const parts = [];
+            if (years > 0) parts.push(`${years} ${years === 1 ? 'yr' : 'yrs'}`);
+            if (months > 0) parts.push(`${months} ${months === 1 ? 'mo' : 'mos'}`);
+
+            const valueEl = document.getElementById('total-exp-value');
+            if (valueEl && parts.length) valueEl.textContent = parts.join(' ');
+        })();
+
+        function copyToClipboard(text, message) {
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'absolute';
+                textarea.style.left = '-9999px';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+
+                const toast = document.getElementById('toast');
+                const toastMessage = document.getElementById('toast-message');
+                if (toast && toastMessage) {
+                    toastMessage.textContent = message || 'Copied to clipboard!';
+                    toast.classList.remove('hidden');
+                    requestAnimationFrame(() => toast.classList.remove('translate-y-4', 'opacity-0'));
+                    clearTimeout(window.__toastTimer);
+                    window.__toastTimer = setTimeout(() => {
+                        toast.classList.add('translate-y-4', 'opacity-0');
+                        setTimeout(() => toast.classList.add('hidden'), 300);
+                    }, 2200);
+                }
+            } catch (_) {}
+        }
+    </script>
+</body>
+</html>
